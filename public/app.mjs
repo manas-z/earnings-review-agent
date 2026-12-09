@@ -5,6 +5,13 @@ const statusCopy = {verified: 'Verified', mismatch: 'Mismatch', missing: 'Missin
 let state;
 let selection;
 let busy = false;
+let catalog = [];
+
+function setPeriod(ticker, selected) {
+  const available = catalog.filter(period => period.ticker === ticker);
+  $('period').replaceChildren(...available.map(period => new Option(period.label, period.id)));
+  if (available.some(period => period.id === selected)) $('period').value = selected;
+}
 
 async function request(url, body) {
   const response = await fetch(url, body === undefined ? {} : {
@@ -24,13 +31,14 @@ function notice(message = '', kind = '') {
 function evidence(fact) {
   selection = fact.id;
   $('evidence-label').textContent = fact.label;
-  const href = state.source.period.url;
+  const href = fact.sourceUrl;
+  const apple = state.source.period.ticker === 'AAPL';
   $('evidence-body').innerHTML = `
-    <div class="source-name">Microsoft Investor Relations</div>
+    <div class="source-name">${apple ? 'Apple consolidated financial statements' : 'Microsoft Investor Relations'}</div>
     <div class="source-date">${escape(state.source.tableHeader)}</div>
     <blockquote>${escape(fact.quote)}</blockquote>
     ${fact.calculation ? '<p class="calculation">' + escape(fact.calculation) + '</p>' : ''}
-    <a href="${escape(href)}" target="_blank" rel="noopener noreferrer">Open original release ↗</a>`;
+    <a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${apple ? 'Open statement PDF ↗' : 'Open original release ↗'}</a>`;
   document.querySelectorAll('[data-check]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.check === fact.id)));
 }
 
@@ -42,7 +50,11 @@ function render(next) {
   const reviewStatus = waiting ? needsCorrection ? 'Needs review' : 'Ready for approval' : final ? 'Approved' : 'Rejected';
   $('empty').hidden = true;
   $('review').hidden = false;
-  $('review-title').textContent = 'Microsoft · ' + source.period.label;
+  $('review-title').textContent = (source.period.company ?? 'Microsoft') + ' · ' + source.period.label;
+  const ticker = source.period.ticker ?? 'MSFT';
+  $('ticker').textContent = ticker;
+  $('company').value = ticker;
+  setPeriod(ticker, source.period.id);
   $('review-meta').textContent = 'Quarter ended ' + source.end + '  ·  ' + (source.origin === 'live' ? 'Live release' : 'Saved release');
   $('review-status').textContent = reviewStatus;
   $('review-status').className = 'badge ' + (waiting && needsCorrection ? 'warn' : final ? 'verified' : '');
@@ -109,14 +121,13 @@ $('review-form').addEventListener('submit', event => {
   run(() => request('/api/reviews', form), form.mode === 'ollama' ? 'Reading the release and drafting with Ollama…' : 'Checking the quarterly statement…');
 });
 $('example').addEventListener('click', () => {
-  $('period').value = '2026-Q2';
   run(() => request('/api/reviews', {period: '2026-Q2', mode: 'example', source: 'archive'}), 'Loading example release…');
 });
+$('company').addEventListener('change', event => setPeriod(event.currentTarget.value));
 
 try {
-  const periods = await request('/api/periods');
-  $('period').replaceChildren(...periods.map(p => new Option(p.label, p.id)));
-  $('period').value = '2026-Q2';
+  catalog = await request('/api/periods');
+  setPeriod('MSFT', '2026-Q2');
   const reviewId = new URLSearchParams(location.search).get('review');
   if (reviewId) await run(() => request('/api/reviews/' + encodeURIComponent(reviewId)));
 } catch (error) {

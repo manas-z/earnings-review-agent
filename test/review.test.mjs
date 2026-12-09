@@ -68,6 +68,16 @@ test('model downtime produces a reviewable draft without verified claims', async
   assert.equal(rejected.final, null);
 });
 
+test('Apple statement values cite the financial PDF and keep reported comparison periods', async () => {
+  const apple = releases.find(release => release.period.id === 'aapl-2026-Q1');
+  const graph = createWorkflow();
+  const draft = await graph.start('apple-release', apple, 'reference');
+  assert.equal(draft.waiting, true);
+  const state = await graph.decide('apple-release', 'approve');
+  assert.equal(state.final.find(fact => fact.id === 'revenue-yoy').value, 16);
+  assert.match(state.final[0].sourceUrl, /^https:\/\/www\.apple\.com\/newsroom\/pdfs\/.*\.pdf#page=1$/i);
+});
+
 test('normal HTTP flow respects approval, rejects unknown input and exports corrected evidence', async t => {
   const server = createApp().listen(0, '127.0.0.1');
   await once(server, 'listening');

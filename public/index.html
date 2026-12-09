@@ -18,13 +18,14 @@
     <div class="desk-note"><span class="signal"></span> Local workspace</div>
   </aside>
   <main id="workspace">
-    <header class="topbar"><span>Workspace <span class="slash">/</span> Review desk</span><span class="ticker">MSFT <span>NASDAQ</span></span></header>
+    <header class="topbar"><span>Workspace <span class="slash">/</span> Review desk</span><span class="ticker"><strong id="ticker">MSFT</strong> <span>NASDAQ</span></span></header>
     <div class="page">
       <div class="heading">
-        <div><h1>Earnings review</h1><p>Check Microsoft’s quarterly figures against the release and approve a sourced brief.</p></div>
+        <div><h1>Earnings review</h1><p>Check quarterly figures against the original statement and approve a sourced brief.</p></div>
         <button id="example" class="secondary">Load review example <span aria-hidden="true">↗</span></button>
       </div>
       <form id="review-form" class="toolbar">
+        <label><span id="company-label">Company</span><select id="company" aria-labelledby="company-label"><option value="MSFT">Microsoft</option><option value="AAPL">Apple</option></select></label>
         <label>Fiscal quarter<select id="period" name="period" required></select></label>
         <label>Source<select name="source"><option value="archive">Saved release</option><option value="live">Investor relations · live</option></select></label>
         <label>Draft method<select name="mode"><option value="reference">Statement extraction</option><option value="ollama">Local AI · Ollama</option></select></label>

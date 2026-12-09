@@ -368,5 +368,116 @@
         "quote": "Net income | $21,939 | $18,299 | $66,100 | $52,280"
       }
     ]
+  },
+  {
+    "period": {
+      "id": "aapl-2026-Q1",
+      "year": 2026,
+      "quarter": 1,
+      "label": "FY2026 Q1",
+      "ticker": "AAPL",
+      "company": "Apple",
+      "url": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/"
+    },
+    "end": "December 27, 2025",
+    "statementUrl": "https://www.apple.com/newsroom/pdfs/fy2026-q1/FY26_Q1_Consolidated_Financial_Statements.pdf",
+    "tableHeader": "Three months ended December 27, 2025 and prior-year quarter (USD millions)",
+    "highlights": [
+      "CUPERTINO, CALIFORNIA Apple today announced financial results for its fiscal 2026 first quarter ended December 27, 2025. The Company posted quarterly revenue of $143.8 billion, up 16 percent year over year. Diluted earnings per share was $2.84, up 19 percent year over year."
+    ],
+    "rows": [
+      {
+        "label": "Total net sales",
+        "current": 143756,
+        "prior": 124300,
+        "quote": "Total net sales 143,756 124,300"
+      },
+      {
+        "label": "Operating income",
+        "current": 50852,
+        "prior": 42832,
+        "quote": "Operating income 50,852 42,832"
+      },
+      {
+        "label": "Net income",
+        "current": 42097,
+        "prior": 36330,
+        "quote": "Net income $ 42,097 $ 36,330"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "aapl-2026-Q2",
+      "year": 2026,
+      "quarter": 2,
+      "label": "FY2026 Q2",
+      "ticker": "AAPL",
+      "company": "Apple",
+      "url": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/"
+    },
+    "end": "March 28, 2026",
+    "statementUrl": "https://www.apple.com/newsroom/pdfs/fy2026q2/FY26_Q2_Consolidated_Financial_Statements.pdf",
+    "tableHeader": "Three months ended March 28, 2026 and prior-year quarter (USD millions)",
+    "highlights": [
+      "CUPERTINO, CALIFORNIA Apple today announced financial results for its fiscal 2026 second quarter ended March 28, 2026. The Company posted quarterly revenue of $111.2 billion, up 17 percent year over year. Diluted earnings per share was $2.01, up 22 percent year over year."
+    ],
+    "rows": [
+      {
+        "label": "Total net sales",
+        "current": 111184,
+        "prior": 95359,
+        "quote": "Total net sales 111,184 95,359 254,940 219,659"
+      },
+      {
+        "label": "Operating income",
+        "current": 35885,
+        "prior": 29589,
+        "quote": "Operating income 35,885 29,589 86,737 72,421"
+      },
+      {
+        "label": "Net income",
+        "current": 29578,
+        "prior": 24780,
+        "quote": "Net income $ 29,578 $ 24,780 $ 71,675 $ 61,110"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "aapl-2026-Q3",
+      "year": 2026,
+      "quarter": 3,
+      "label": "FY2026 Q3",
+      "ticker": "AAPL",
+      "company": "Apple",
+      "url": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/"
+    },
+    "end": "June 27, 2026",
+    "statementUrl": "https://www.apple.com/newsroom/pdfs/fy2026q3/FY26_Q3_Consolidated_Financial_Statements.pdf",
+    "tableHeader": "Three months ended June 27, 2026 and prior-year quarter (USD millions)",
+    "highlights": [
+      "CUPERTINO, CALIFORNIA Apple today announced financial results for its fiscal 2026 third quarter ended June 27, 2026. The Company posted quarterly revenue of $109.4 billion, up 16 percent year over year. Company gross margin was 50.1 percent, including a favorable impact of approximately 2 percentage points from tariff refunds. Diluted earnings per share was $2.02, up 29 percent year over year, and included a favorable impact of $0.11 from tariff refunds."
+    ],
+    "rows": [
+      {
+        "label": "Total net sales",
+        "current": 109417,
+        "prior": 94036,
+        "quote": "Total net sales 109,417 94,036 364,357 313,695"
+      },
+      {
+        "label": "Operating income",
+        "current": 35695,
+        "prior": 28202,
+        "quote": "Operating income 35,695 28,202 122,432 100,623"
+      },
+      {
+        "label": "Net income",
+        "current": 29789,
+        "prior": 23434,
+        "quote": "Net income $ 29,789 $ 23,434 $ 101,464 $ 84,544"
+      }
+    ]
   }
 ]

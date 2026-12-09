@@ -24,6 +24,10 @@ try {
   await page.getByRole('button', {name: 'Apply corrections and approve'}).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', {name: 'Download Markdown'}).click()]);
   assert.equal(download.suggestedFilename(), 'microsoft-2026-q2.md');
+  await page.getByLabel('Company', {exact: true}).selectOption('AAPL');
+  await page.getByRole('button', {name: 'Run review'}).click();
+  await page.getByRole('heading', {name: 'Apple · FY2026 Q1'}).waitFor();
+  assert.match(await page.getByRole('link', {name: 'Open statement PDF'}).getAttribute('href'), /Financial_Statements\.pdf#page=1$/i);
   const mobile = await browser.newPage({viewport: {width: 390, height: 844}, isMobile: true, deviceScaleFactor: 1, hasTouch: true});
   await mobile.goto(base);
   await mobile.getByRole('button', {name: 'Run review'}).click();
