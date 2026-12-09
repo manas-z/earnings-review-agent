@@ -1,0 +1,372 @@
+[
+  {
+    "period": {
+      "id": "2026-Q4",
+      "year": 2026,
+      "quarter": 4,
+      "label": "FY2026 Q4",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast"
+    },
+    "end": "June 30, 2026",
+    "tableHeader": "Three Months Ended June 30, 2026 and 2025 (USD millions)",
+    "highlights": [
+      "· Revenue was $90.0 billion and increased 18% (up 17% in constant currency) · Operating income was $40.6 billion and increased 18% · Net income was $35.8 billion and increased 31% on a GAAP basis, and was $35.3 billion and increased 22% on a non-GAAP basis · Diluted earnings per share was $4.81 and increased 32% on a GAAP basis, and was $4.74 and increased 23% on a non-GAAP basis · Non-GAAP results exclude the impact from investments in OpenAI, explained in the Non-GAAP Definition section below",
+      "· Revenue was $90.0 billion and increased 18% (up 17% in constant currency)",
+      "· Operating income was $40.6 billion and increased 18%",
+      "· Net income was $35.8 billion and increased 31% on a GAAP basis, and was $35.3 billion and increased 22% on a non-GAAP basis",
+      "· Revenue was $331.8 billion and increased 18% (up 16% in constant currency) · Operating income was $155.2 billion and increased 21% (up 19% in constant currency) · Net income was $133.7 billion and increased 31% on a GAAP basis, and increased 22% (up 20% in constant currency) on a non-GAAP basis · Diluted earnings per share was $17.95 and increased 32% on a GAAP basis, and increased 22% (up 21% in constant currency) on a non-GAAP basis · Non-GAAP results exclude the impact from investments in OpenAI, explained in the Non-GAAP Definition section below",
+      "· Revenue was $331.8 billion and increased 18% (up 16% in constant currency)",
+      "· Operating income was $155.2 billion and increased 21% (up 19% in constant currency)",
+      "· Net income was $133.7 billion and increased 31% on a GAAP basis, and increased 22% (up 20% in constant currency) on a non-GAAP basis"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 90007,
+        "prior": 76441,
+        "quote": "Total revenue | 90,007 | 76,441 | 331,839 | 281,724"
+      },
+      {
+        "label": "Operating income",
+        "current": 40603,
+        "prior": 34323,
+        "quote": "Operating income | 40,603 | 34,323 | 155,237 | 128,528"
+      },
+      {
+        "label": "Net income",
+        "current": 35766,
+        "prior": 27233,
+        "quote": "Net income | $35,766 | $27,233 | $133,749 | $101,832"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2026-Q3",
+      "year": 2026,
+      "quarter": 3,
+      "label": "FY2026 Q3",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q3/press-release-webcast"
+    },
+    "end": "March 31, 2026",
+    "tableHeader": "Three Months Ended March 31, 2026 and 2025 (USD millions)",
+    "highlights": [
+      "· Revenue was $82.9 billion and increased 18% (up 15% in constant currency)",
+      "· Operating income was $38.4 billion and increased 20% (up 16% in constant currency)",
+      "· Net income was $31.8 billion and increased 23% on a GAAP basis, and increased 20% (up 18% in constant currency) on a non-GAAP basis"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 82886,
+        "prior": 70066,
+        "quote": "Total revenue | 82,886 | 70,066 | 241,832 | 205,283"
+      },
+      {
+        "label": "Operating income",
+        "current": 38398,
+        "prior": 32000,
+        "quote": "Operating income | 38,398 | 32,000 | 114,634 | 94,205"
+      },
+      {
+        "label": "Net income",
+        "current": 31778,
+        "prior": 25824,
+        "quote": "Net income | $31,778 | $25,824 | $97,983 | $74,599"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2026-Q2",
+      "year": 2026,
+      "quarter": 2,
+      "label": "FY2026 Q2",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q2/press-release-webcast"
+    },
+    "end": "December 31, 2025",
+    "tableHeader": "Three Months Ended December 31, 2025 and 2024 (USD millions)",
+    "highlights": [
+      "· Revenue was $81.3 billion and increased 17% (up 15% in constant currency)",
+      "· Operating income was $38.3 billion and increased 21% (up 19% in constant currency)",
+      "· Net income on a GAAP basis was $38.5 billion and increased 60%, and on a non-GAAP basis was $30.9 billion and increased 23% (up 21% in constant currency)"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 81273,
+        "prior": 69632,
+        "quote": "Total revenue | 81,273 | 69,632 | 158,946 | 135,217"
+      },
+      {
+        "label": "Operating income",
+        "current": 38275,
+        "prior": 31653,
+        "quote": "Operating income | 38,275 | 31,653 | 76,236 | 62,205"
+      },
+      {
+        "label": "Net income",
+        "current": 38458,
+        "prior": 24108,
+        "quote": "Net income | $38,458 | $24,108 | $66,205 | $48,775"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2026-Q1",
+      "year": 2026,
+      "quarter": 1,
+      "label": "FY2026 Q1",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/press-release-webcast"
+    },
+    "end": "September 30, 2025",
+    "tableHeader": "Three Months Ended September 30, 2025 and 2024 (USD millions)",
+    "highlights": [
+      "· Revenue was $77.7 billion and increased 18% (up 17% in constant currency)",
+      "· Operating income was $38.0 billion and increased 24% (up 22% in constant currency)"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 77673,
+        "prior": 65585,
+        "quote": "Total revenue | 77,673 | 65,585"
+      },
+      {
+        "label": "Operating income",
+        "current": 37961,
+        "prior": 30552,
+        "quote": "Operating income | 37,961 | 30,552"
+      },
+      {
+        "label": "Net income",
+        "current": 27747,
+        "prior": 24667,
+        "quote": "Net income | $27,747 | $24,667"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2025-Q4",
+      "year": 2025,
+      "quarter": 4,
+      "label": "FY2025 Q4",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast"
+    },
+    "end": "June 30, 2025",
+    "tableHeader": "Three Months Ended June 30, 2025 and 2024 (USD millions)",
+    "highlights": [
+      "· Revenue was $76.4 billion and increased 18% (up 17% in constant currency)",
+      "· Operating income was $34.3 billion and increased 23% (up 22% in constant currency)",
+      "· Net income was $27.2 billion and increased 24% (up 22% in constant currency)",
+      "· Revenue was $281.7 billion and increased 15%",
+      "· Operating income was $128.5 billion and increased 17% (up 18% in constant currency)",
+      "· Net income was $101.8 billion and increased 16% (up 15% in constant currency)"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 76441,
+        "prior": 64727,
+        "quote": "Total revenue | 76,441 | 64,727 | 281,724 | 245,122"
+      },
+      {
+        "label": "Operating income",
+        "current": 34323,
+        "prior": 27925,
+        "quote": "Operating income | 34,323 | 27,925 | 128,528 | 109,433"
+      },
+      {
+        "label": "Net income",
+        "current": 27233,
+        "prior": 22036,
+        "quote": "Net income | $27,233 | $22,036 | $101,832 | $88,136"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2025-Q3",
+      "year": 2025,
+      "quarter": 3,
+      "label": "FY2025 Q3",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q3/press-release-webcast"
+    },
+    "end": "March 31, 2025",
+    "tableHeader": "Three Months Ended March 31, 2025 and 2024 (USD millions)",
+    "highlights": [
+      "· Revenue was $70.1 billion and increased 13% (up 15% in constant currency)",
+      "· Operating income was $32.0 billion and increased 16% (up 19% in constant currency)",
+      "· Net income was $25.8 billion and increased 18% (up 19% in constant currency)"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 70066,
+        "prior": 61858,
+        "quote": "Total revenue | 70,066 | 61,858 | 205,283 | 180,395"
+      },
+      {
+        "label": "Operating income",
+        "current": 32000,
+        "prior": 27581,
+        "quote": "Operating income | 32,000 | 27,581 | 94,205 | 81,508"
+      },
+      {
+        "label": "Net income",
+        "current": 25824,
+        "prior": 21939,
+        "quote": "Net income | $25,824 | $21,939 | $74,599 | $66,100"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2025-Q2",
+      "year": 2025,
+      "quarter": 2,
+      "label": "FY2025 Q2",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q2/press-release-webcast"
+    },
+    "end": "December 31, 2024",
+    "tableHeader": "Three Months Ended December 31, 2024 and 2023 (USD millions)",
+    "highlights": [
+      "· Revenue was $69.6 billion and increased 12%",
+      "· Operating income was $31.7 billion and increased 17% (up 16% in constant currency)",
+      "· Net income was $24.1 billion and increased 10%"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 69632,
+        "prior": 62020,
+        "quote": "Total revenue | 69,632 | 62,020 | 135,217 | 118,537"
+      },
+      {
+        "label": "Operating income",
+        "current": 31653,
+        "prior": 27032,
+        "quote": "Operating income | 31,653 | 27,032 | 62,205 | 53,927"
+      },
+      {
+        "label": "Net income",
+        "current": 24108,
+        "prior": 21870,
+        "quote": "Net income | $24,108 | $21,870 | $48,775 | $44,161"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2025-Q1",
+      "year": 2025,
+      "quarter": 1,
+      "label": "FY2025 Q1",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q1/press-release-webcast"
+    },
+    "end": "September 30, 2024",
+    "tableHeader": "Three Months Ended September 30, 2024 and 2023 (USD millions)",
+    "highlights": [
+      "· Revenue was $65.6 billion and increased 16%",
+      "· Operating income was $30.6 billion and increased 14%",
+      "· Net income was $24.7 billion and increased 11% (up 10% in constant currency)"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 65585,
+        "prior": 56517,
+        "quote": "Total revenue | 65,585 | 56,517"
+      },
+      {
+        "label": "Operating income",
+        "current": 30552,
+        "prior": 26895,
+        "quote": "Operating income | 30,552 | 26,895"
+      },
+      {
+        "label": "Net income",
+        "current": 24667,
+        "prior": 22291,
+        "quote": "Net income | $24,667 | $22,291"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2024-Q4",
+      "year": 2024,
+      "quarter": 4,
+      "label": "FY2024 Q4",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q4/press-release-webcast"
+    },
+    "end": "June 30, 2024",
+    "tableHeader": "Three Months Ended June 30, 2024 and 2023 (USD millions)",
+    "highlights": [
+      "· Revenue was $64.7 billion and increased 15% (up 16% in constant currency)",
+      "· Operating income was $27.9 billion and increased 15% (up 16% in constant currency)",
+      "· Net income was $22.0 billion and increased 10% (up 11% in constant currency)",
+      "· Revenue was $245.1 billion and increased 16% (up 15% in constant currency)",
+      "· Operating income was $109.4 billion and increased 24%, and increased 22% non-GAAP (up 21% in constant currency)",
+      "· Net income was $88.1 billion and increased 22%, and increased 20% non-GAAP"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 64727,
+        "prior": 56189,
+        "quote": "Total revenue | 64,727 | 56,189 | 245,122 | 211,915"
+      },
+      {
+        "label": "Operating income",
+        "current": 27925,
+        "prior": 24254,
+        "quote": "Operating income | 27,925 | 24,254 | 109,433 | 88,523"
+      },
+      {
+        "label": "Net income",
+        "current": 22036,
+        "prior": 20081,
+        "quote": "Net income | $22,036 | $20,081 | $88,136 | $72,361"
+      }
+    ]
+  },
+  {
+    "period": {
+      "id": "2024-Q3",
+      "year": 2024,
+      "quarter": 3,
+      "label": "FY2024 Q3",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2024-Q3/press-release-webcast"
+    },
+    "end": "March 31, 2024",
+    "tableHeader": "Three Months EndedMarch 31, 2024 and 2023 (USD millions)",
+    "highlights": [
+      "· Revenue was $61.9 billion and increased 17%",
+      "· Operating income was $27.6 billion and increased 23%",
+      "· Net income was $21.9 billion and increased 20%"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "current": 61858,
+        "prior": 52857,
+        "quote": "Total revenue | 61,858 | 52,857 | 180,395 | 155,726"
+      },
+      {
+        "label": "Operating income",
+        "current": 27581,
+        "prior": 22352,
+        "quote": "Operating income | 27,581 | 22,352 | 81,508 | 64,269"
+      },
+      {
+        "label": "Net income",
+        "current": 21939,
+        "prior": 18299,
+        "quote": "Net income | $21,939 | $18,299 | $66,100 | $52,280"
+      }
+    ]
+  }
+]

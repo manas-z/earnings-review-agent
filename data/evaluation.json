@@ -1,0 +1,122 @@
+{
+  "releases": 10,
+  "fields": 74,
+  "referenceCorrect": 74,
+  "cases": [
+    {
+      "period": "2026-Q4",
+      "fields": 7,
+      "referenceCorrect": 7,
+      "referenceVerified": 7,
+      "modelValueCorrect": 7,
+      "modelCitationCorrect": 6,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 16.34
+    },
+    {
+      "period": "2026-Q3",
+      "fields": 8,
+      "referenceCorrect": 8,
+      "referenceVerified": 8,
+      "modelValueCorrect": 8,
+      "modelCitationCorrect": 8,
+      "modelNeedsReview": false,
+      "modelUnexpected": 0,
+      "modelSeconds": 13.03
+    },
+    {
+      "period": "2026-Q2",
+      "fields": 8,
+      "referenceCorrect": 8,
+      "referenceVerified": 8,
+      "modelValueCorrect": 7,
+      "modelCitationCorrect": 4,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 13.27
+    },
+    {
+      "period": "2026-Q1",
+      "fields": 8,
+      "referenceCorrect": 8,
+      "referenceVerified": 8,
+      "modelValueCorrect": 7,
+      "modelCitationCorrect": 7,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 11.61
+    },
+    {
+      "period": "2025-Q4",
+      "fields": 8,
+      "referenceCorrect": 8,
+      "referenceVerified": 8,
+      "modelValueCorrect": 8,
+      "modelCitationCorrect": 5,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 12.69
+    },
+    {
+      "period": "2025-Q3",
+      "fields": 8,
+      "referenceCorrect": 8,
+      "referenceVerified": 8,
+      "modelValueCorrect": 7,
+      "modelCitationCorrect": 7,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 13.11
+    },
+    {
+      "period": "2025-Q2",
+      "fields": 7,
+      "referenceCorrect": 7,
+      "referenceVerified": 7,
+      "modelValueCorrect": 7,
+      "modelCitationCorrect": 4,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 10.83
+    },
+    {
+      "period": "2025-Q1",
+      "fields": 6,
+      "referenceCorrect": 6,
+      "referenceVerified": 6,
+      "modelValueCorrect": 6,
+      "modelCitationCorrect": 3,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 8.66
+    },
+    {
+      "period": "2024-Q4",
+      "fields": 8,
+      "referenceCorrect": 8,
+      "referenceVerified": 8,
+      "modelValueCorrect": 8,
+      "modelCitationCorrect": 8,
+      "modelNeedsReview": false,
+      "modelUnexpected": 0,
+      "modelSeconds": 13.21
+    },
+    {
+      "period": "2024-Q3",
+      "fields": 6,
+      "referenceCorrect": 6,
+      "referenceVerified": 6,
+      "modelValueCorrect": 6,
+      "modelCitationCorrect": 3,
+      "modelNeedsReview": true,
+      "modelUnexpected": 0,
+      "modelSeconds": 9.3
+    }
+  ],
+  "model": "qwen3.5:4b",
+  "modelValueCorrect": 71,
+  "modelCitationCorrect": 55,
+  "modelReviewCases": 8,
+  "modelErrors": 0
+}

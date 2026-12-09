@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings Desk</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a href="/" class="brand"><span class="logo" aria-hidden="true">≋</span><span>Earnings Desk</span></a>
+    <p class="nav-title">WORKSPACE</p>
+    <a href="#workspace" class="nav-link" aria-current="page"><span aria-hidden="true">▤</span> Review desk</a>
+    <a href="#evidence" class="nav-link"><span aria-hidden="true">↗</span> Source evidence</a>
+    <a href="#activity" class="nav-link"><span aria-hidden="true">◷</span> Review history</a>
+    <div class="desk-note"><span class="signal"></span> Local workspace</div>
+  </aside>
+  <main id="workspace">
+    <header class="topbar"><span>Workspace <span class="slash">/</span> Review desk</span><span class="ticker">MSFT <span>NASDAQ</span></span></header>
+    <div class="page">
+      <div class="heading">
+        <div><h1>Earnings review</h1><p>Check Microsoft’s quarterly figures against the release and approve a sourced brief.</p></div>
+        <button id="example" class="secondary">Load review example <span aria-hidden="true">↗</span></button>
+      </div>
+      <form id="review-form" class="toolbar">
+        <label>Fiscal quarter<select id="period" name="period" required></select></label>
+        <label>Source<select name="source"><option value="archive">Saved release</option><option value="live">Investor relations · live</option></select></label>
+        <label>Draft method<select name="mode"><option value="reference">Statement extraction</option><option value="ollama">Local AI · Ollama</option></select></label>
+        <button type="submit" class="primary">Run review <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="notice" role="status" hidden></div>
+      <div id="empty" class="empty">
+        <span class="empty-icon" aria-hidden="true">▤</span>
+        <h2>Review a quarterly release</h2>
+        <p>Choose a quarter, or load an example that shows how the app catches a reporting error.</p>
+      </div>
+      <div class="review" id="review" hidden>
+        <div class="review-top"><div><h2 id="review-title"></h2><p id="review-meta"></p></div><span class="badge" id="review-status"></span></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="review-layout">
+          <section class="panel" aria-labelledby="checks-title">
+            <div class="panel-head"><div><h3 id="checks-title">Claim verification</h3><p>Draft figures compared with the release.</p></div><span id="count" class="mini-tag"></span></div>
+            <div id="checks"></div>
+          </section>
+          <div class="right">
+            <section class="panel" id="evidence" aria-labelledby="evidence-title">
+              <div class="panel-head"><div><h3 id="evidence-title">Source evidence</h3><p id="evidence-label"></p></div></div>
+              <div class="evidence-body" id="evidence-body"></div>
+            </section>
+            <section class="panel" id="activity" aria-labelledby="activity-title">
+              <div class="panel-head"><h3 id="activity-title">Review history</h3></div>
+              <ol id="events"></ol>
+            </section>
+          </div>
+        </div>
+        <section id="actions" class="actions" aria-label="Reviewer decision"></section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
