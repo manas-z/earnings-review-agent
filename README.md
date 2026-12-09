@@ -8,12 +8,17 @@ The app catches mistakes that a plausible summary can hide. For fiscal Q2 2026, 
 
 ## Run it
 
-Requirements: Node.js 24 and npm. The default workflow uses bundled excerpts and needs no model, API key, or account.
+Use Python 3.13 for the backend and Node.js 24 with npm to build React. The default workflow uses bundled excerpts and needs no model, API key, or account.
 
-```sh
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 npm ci
-npm start
+npm run build
+.\.venv\Scripts\python.exe -m earnings.app
 ```
+
+On macOS or Linux, use `python3.13 -m venv .venv` and `.venv/bin/python` in the Python commands.
 
 Open [localhost:4175](http://127.0.0.1:4175). Select a company and quarter and click **Run review**, or load the example. Click a claim to inspect the evidence. On the example, **Apply corrections and approve** replaces unsupported draft content with values backed by the statement. The Markdown download contains each figure and its source.
 
@@ -60,14 +65,16 @@ Thirteen Microsoft and Apple earnings releases with 92 reference fields. Both pa
 The dataset is deliberately small and covers two known issuer layouts. The result measures extraction against saved reference numbers for those reports. The exact-evidence metric marks a numerically correct paraphrase as a failed citation. Review is still required before exporting either path.
 
 ```sh
-npm test
-npm run eval
-npm run eval -- --ollama
+python -m pip install -r requirements-dev.txt
+python -m pytest
+python -m earnings.experiment eval
+python -m earnings.experiment eval --ollama
 ```
 
-See [per-quarter results](data/evaluation.json) and [reference values](data/expected.json). Rebuild the local excerpts against the supported issuer URLs with `npm run snapshot`. To run the browser check, install Chromium with `npx playwright install chromium` and run `npm run test:browser`.
+Use the virtual environment’s Python for these commands. See [per-quarter results](data/evaluation.json) and [reference values](data/expected.json). Rebuild issuer excerpts with `python -m earnings.experiment snapshot`. To run the browser check, build React, install Chromium with `python -m playwright install chromium`, and set `RUN_BROWSER_TESTS=1` before running pytest. Set `EARNINGS_BROWSER_LIVE=1` to include live issuer sources and the TradingView widget.
 
 ## Stack
 
-Node.js, Express, Cheerio, PDF.js, LangGraph, SQLite, Ollama, and a plain HTML/CSS/JavaScript frontend.
-LangGraph’s JavaScript package is installed locally with npm. Run `npm ls @langchain/langgraph @langchain/langgraph-checkpoint-sqlite` in the repository to inspect it. See [the graph](lib/workflow.mjs) for extraction, verification, the reviewer interrupt, and SQLite checkpoints.
+Python, Flask, LangGraph, LangChain’s Ollama integration, SQLite, Beautiful Soup, and pypdf power the backend. Vite builds the React interface. [Python graph](earnings/workflow.py)
+
+The watchlist uses the existing `.local/watchlist.sqlite` file. The Python version imports existing review IDs, drafts, and decisions from `.local/reviews.sqlite` into `.local/reviews-python.sqlite` on startup. Pending reviews resume using a Python LangGraph interrupt.
