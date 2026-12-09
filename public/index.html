@@ -14,12 +14,13 @@
     <p class="nav-title">WORKSPACE</p>
     <a href="#workspace" class="nav-link" aria-current="page"><span aria-hidden="true">▤</span> Review desk</a>
     <a href="#watchlist" class="nav-link"><span aria-hidden="true">☆</span> Watchlist</a>
+    <a href="#market" class="nav-link"><span aria-hidden="true">↗</span> Price &amp; earnings</a>
     <a href="#evidence" class="nav-link"><span aria-hidden="true">↗</span> Source evidence</a>
     <a href="#activity" class="nav-link"><span aria-hidden="true">◷</span> Review history</a>
     <div class="desk-note"><span class="signal"></span> Local workspace</div>
   </aside>
   <main id="workspace">
-    <header class="topbar"><span>Workspace <span class="slash">/</span> Review desk</span><span class="ticker"><strong id="ticker">MSFT</strong> <span>NASDAQ</span></span></header>
+    <header class="topbar"><span>Workspace <span class="slash">/</span> Review desk</span><span class="ticker"><strong id="ticker">MSFT</strong> <span id="exchange">NASDAQ</span></span></header>
     <div class="page">
       <div class="heading">
         <div><h1>Earnings review</h1><p>Check quarterly figures against the original statement and approve a sourced brief.</p></div>
@@ -51,6 +52,13 @@
       <div class="review" id="review" hidden>
         <div class="review-top"><div><h2 id="review-title"></h2><p id="review-meta"></p></div><span class="badge" id="review-status"></span></div>
         <div class="metrics" id="metrics"></div>
+        <div class="market-layout" id="market">
+          <section class="panel"><div class="panel-head"><div><h3 id="chart-title">Share price</h3><p>Market data can be delayed. Check the latest timestamp on the chart.</p></div>
+            <a id="chart-link" class="chart-link" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Open chart ↗</a></div>
+            <div id="chart-host"></div>
+          </section>
+          <section class="panel"><div class="panel-head"><div><h3>What changed this quarter</h3><p>Reported results and questions to check next.</p></div></div><div class="market-notes" id="market-notes"></div></section>
+        </div>
         <div class="review-layout">
           <section class="panel" aria-labelledby="checks-title">
             <div class="panel-head"><div><h3 id="checks-title">Claim verification</h3><p>Draft figures compared with the release.</p></div><span id="count" class="mini-tag"></span></div>

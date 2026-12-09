@@ -25,6 +25,16 @@ Open [localhost:4175](http://127.0.0.1:4175). Select a company and quarter and c
 
 Enter a U.S. ticker in **Company watchlist**, then click **Add company**. Try `NVDA` for live NVIDIA Newsroom results. Click **Review latest** to open the newest saved quarter, or choose an earlier available quarter from the company picker. **Refresh** checks that ticker for newly published data. The watchlist and saved figures persist across restarts, including when an upstream refresh fails.
 
+For `ANT`, the desk reads seven quarterly periods from Anthropic’s final IPO prospectus and can use a bundled extract if SEC access fails. The watchlist can also pick up newer quarters through SEC Company Facts when available. [SEC prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1)
+
+## Read the report alongside the price
+
+Open **Price & earnings** to see the company’s share-price history, revenue growth, operating margin, and reported profit or loss. Use the chart to check how shares traded around the report. Then ask what drove growth or losses, whether the business is generating cash, and what future growth the market price already assumes. Anthropic’s report also surfaces the disclosed financing valuation charge alongside its operating and net losses.
+
+The chart is an internet-connected TradingView widget with an external chart link. Quotes may be delayed. A saved statement review remains available offline. [TradingView widget](https://www.tradingview.com/widget-docs/widgets/charts/symbol-overview/)
+
+![Anthropic’s share-price chart beside its earnings changes and financing valuation charge](docs/anthropic-market-review.png)
+
 Other supported SEC filers use the public EDGAR Company Facts API. If your network returns a 403 from EDGAR, the ticker is still saved. Use **Import SEC JSON** to attach a downloaded Company Facts file. Find the issuer’s CIK in [EDGAR Company Search](https://www.sec.gov/edgar/searchedgar/companysearch) and load the Company Facts JSON for its ten-digit CIK using the [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces). On an SEC-enabled network, set `SEC_USER_AGENT` to your app name and contact email. Automated fetching is on demand.
 
 SEC reviews select quarterly USD facts from U.S. GAAP filings and link to the filing accession. The app leaves a metric or comparison unavailable when the relevant facts are absent. Filing coverage varies by company and format. The watchlist is for checking reported results and sources.

@@ -1,0 +1,322 @@
+{
+  "ticker": "ANT",
+  "company": "Anthropic",
+  "cik": 2130357,
+  "releases": [
+    {
+      "period": {
+        "id": "ant-2026-Q3",
+        "label": "FY2026 Q3",
+        "ticker": "ANT",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "sourceName": "Anthropic final IPO prospectus",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1",
+        "watched": true
+      },
+      "end": "September 30, 2026",
+      "rows": [
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "current": 16956,
+          "prior": 1382,
+          "quote": "Revenue | September 30, 2026 $16,956 | September 30, 2025 $1,382"
+        },
+        {
+          "key": "operating-income",
+          "label": "Operating income (loss)",
+          "current": -567,
+          "prior": -3089,
+          "quote": "Operating income (loss) | September 30, 2026 (567) | September 30, 2025 (3,089)"
+        },
+        {
+          "key": "net-income",
+          "label": "Net loss",
+          "current": -23291,
+          "prior": -12138,
+          "quote": "Net loss | September 30, 2026 $(23,291) | September 30, 2025 $(12,138)"
+        }
+      ],
+      "tableHeader": "Quarterly results (USD millions)",
+      "highlights": [],
+      "items": [
+        {
+          "title": "Change in fair value of convertible notes, derivative liabilities, and SAFEs",
+          "amount": -21936,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1"
+        }
+      ]
+    },
+    {
+      "period": {
+        "id": "ant-2026-Q2",
+        "label": "FY2026 Q2",
+        "ticker": "ANT",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "sourceName": "Anthropic final IPO prospectus",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1",
+        "watched": true
+      },
+      "end": "June 30, 2026",
+      "rows": [
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "current": 11555,
+          "prior": 787,
+          "quote": "Revenue | June 30, 2026 $11,555 | June 30, 2025 $787"
+        },
+        {
+          "key": "operating-income",
+          "label": "Operating income (loss)",
+          "current": 974,
+          "prior": -1200,
+          "quote": "Operating income (loss) | June 30, 2026 974 | June 30, 2025 (1,200)"
+        },
+        {
+          "key": "net-income",
+          "label": "Net loss",
+          "current": -66309,
+          "prior": -6377,
+          "quote": "Net loss | June 30, 2026 $(66,309) | June 30, 2025 $(6,377)"
+        }
+      ],
+      "tableHeader": "Quarterly results (USD millions)",
+      "highlights": [],
+      "items": [
+        {
+          "title": "Change in fair value of convertible notes, derivative liabilities, and SAFEs",
+          "amount": -59597,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1"
+        }
+      ]
+    },
+    {
+      "period": {
+        "id": "ant-2026-Q1",
+        "label": "FY2026 Q1",
+        "ticker": "ANT",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "sourceName": "Anthropic final IPO prospectus",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1",
+        "watched": true
+      },
+      "end": "March 31, 2026",
+      "rows": [
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "current": 4731,
+          "prior": 376,
+          "quote": "Revenue | March 31, 2026 $4,731 | March 31, 2025 $376"
+        },
+        {
+          "key": "operating-income",
+          "label": "Operating income (loss)",
+          "current": -1667,
+          "prior": -935,
+          "quote": "Operating income (loss) | March 31, 2026 (1,667) | March 31, 2025 (935)"
+        },
+        {
+          "key": "net-income",
+          "label": "Net loss",
+          "current": -14439,
+          "prior": -6592,
+          "quote": "Net loss | March 31, 2026 $(14,439) | March 31, 2025 $(6,592)"
+        }
+      ],
+      "tableHeader": "Quarterly results (USD millions)",
+      "highlights": [],
+      "items": [
+        {
+          "title": "Change in fair value of convertible notes, derivative liabilities, and SAFEs",
+          "amount": -12791,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1"
+        }
+      ]
+    },
+    {
+      "period": {
+        "id": "ant-2025-Q4",
+        "label": "FY2025 Q4",
+        "ticker": "ANT",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "sourceName": "Anthropic final IPO prospectus",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1",
+        "watched": true
+      },
+      "end": "December 31, 2025",
+      "rows": [
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "current": 2040,
+          "prior": null,
+          "quote": "Revenue | December 31, 2025 $2,040"
+        },
+        {
+          "key": "operating-income",
+          "label": "Operating income (loss)",
+          "current": -2836,
+          "prior": null,
+          "quote": "Operating income (loss) | December 31, 2025 (2,836)"
+        },
+        {
+          "key": "net-income",
+          "label": "Net loss",
+          "current": -16858,
+          "prior": null,
+          "quote": "Net loss | December 31, 2025 $(16,858)"
+        }
+      ],
+      "tableHeader": "Quarterly results (USD millions)",
+      "highlights": [],
+      "items": [
+        {
+          "title": "Change in fair value of convertible notes, derivative liabilities, and SAFEs",
+          "amount": -14201,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1"
+        }
+      ]
+    },
+    {
+      "period": {
+        "id": "ant-2025-Q3",
+        "label": "FY2025 Q3",
+        "ticker": "ANT",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "sourceName": "Anthropic final IPO prospectus",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1",
+        "watched": true
+      },
+      "end": "September 30, 2025",
+      "rows": [
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "current": 1382,
+          "prior": null,
+          "quote": "Revenue | September 30, 2025 $1,382"
+        },
+        {
+          "key": "operating-income",
+          "label": "Operating income (loss)",
+          "current": -3089,
+          "prior": null,
+          "quote": "Operating income (loss) | September 30, 2025 (3,089)"
+        },
+        {
+          "key": "net-income",
+          "label": "Net loss",
+          "current": -12138,
+          "prior": null,
+          "quote": "Net loss | September 30, 2025 $(12,138)"
+        }
+      ],
+      "tableHeader": "Quarterly results (USD millions)",
+      "highlights": [],
+      "items": [
+        {
+          "title": "Change in fair value of convertible notes, derivative liabilities, and SAFEs",
+          "amount": -9165,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1"
+        }
+      ]
+    },
+    {
+      "period": {
+        "id": "ant-2025-Q2",
+        "label": "FY2025 Q2",
+        "ticker": "ANT",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "sourceName": "Anthropic final IPO prospectus",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1",
+        "watched": true
+      },
+      "end": "June 30, 2025",
+      "rows": [
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "current": 787,
+          "prior": null,
+          "quote": "Revenue | June 30, 2025 $787"
+        },
+        {
+          "key": "operating-income",
+          "label": "Operating income (loss)",
+          "current": -1200,
+          "prior": null,
+          "quote": "Operating income (loss) | June 30, 2025 (1,200)"
+        },
+        {
+          "key": "net-income",
+          "label": "Net loss",
+          "current": -6377,
+          "prior": null,
+          "quote": "Net loss | June 30, 2025 $(6,377)"
+        }
+      ],
+      "tableHeader": "Quarterly results (USD millions)",
+      "highlights": [],
+      "items": [
+        {
+          "title": "Change in fair value of convertible notes, derivative liabilities, and SAFEs",
+          "amount": -5241,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1"
+        }
+      ]
+    },
+    {
+      "period": {
+        "id": "ant-2025-Q1",
+        "label": "FY2025 Q1",
+        "ticker": "ANT",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "sourceName": "Anthropic final IPO prospectus",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1",
+        "watched": true
+      },
+      "end": "March 31, 2025",
+      "rows": [
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "current": 376,
+          "prior": null,
+          "quote": "Revenue | March 31, 2025 $376"
+        },
+        {
+          "key": "operating-income",
+          "label": "Operating income (loss)",
+          "current": -935,
+          "prior": null,
+          "quote": "Operating income (loss) | March 31, 2025 (935)"
+        },
+        {
+          "key": "net-income",
+          "label": "Net loss",
+          "current": -6592,
+          "prior": null,
+          "quote": "Net loss | March 31, 2025 $(6,592)"
+        }
+      ],
+      "tableHeader": "Quarterly results (USD millions)",
+      "highlights": [],
+      "items": [
+        {
+          "title": "Change in fair value of convertible notes, derivative liabilities, and SAFEs",
+          "amount": -5701,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1"
+        }
+      ]
+    }
+  ]
+}

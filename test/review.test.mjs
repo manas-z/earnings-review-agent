@@ -10,6 +10,8 @@ import {verify, factsFrom, asClaim} from '../lib/facts.mjs';
 import {parseRelease, fetchRelease} from '../lib/sources.mjs';
 import {companyFactsToReleases, createEdgarLoader} from '../lib/edgar.mjs';
 import {createWatchlist} from '../lib/watchlist.mjs';
+import {parseAnthropicProspectus} from '../lib/anthropic.mjs';
+import {buildResearch, financeMoney} from '../public/research.mjs';
 
 const releases = JSON.parse(await readFile(new URL('../data/releases.json', import.meta.url)));
 const sample = releases.find(release => release.period.id === '2026-Q2');
@@ -105,6 +107,43 @@ test('EDGAR resolves a ticker to its CIK and compares discrete quarters from the
   assert.ok(!facts.some(fact => fact.id.startsWith('operating-income')));
   assert.match(facts[0].sourceUrl,/\/1234\/000000123426000010\/0000001234-26-000010-index\.html$/);
   assert.throws(() => companyFactsToReleases('EXMP',secFacts,777),/not valid SEC/);
+});
+
+test('Anthropic’s prospectus parses discrete quarter comparisons and negative earnings', () => {
+  const html = `<title>Anthropic, PBC - 424(b)(4)</title><table>
+    <tr><td>Three Months Ended</td></tr><tr><td>(in millions)</td><td>September 30,2025</td><td>September 30,2026</td></tr>
+    <tr><td>Revenue</td><td>$1,382</td><td>$16,956</td></tr>
+    <tr><td>Operating income (loss)</td><td>(3,089)</td><td>(567)</td></tr>
+    <tr><td>Net loss</td><td>$(12,138)</td><td>$(23,291)</td></tr>
+    <tr><td>Change in fair value of convertible notes, derivative liabilities, and SAFEs</td><td>(9,165)</td><td>(21,936)</td></tr></table>`;
+  const {releases:[latest,older]} = parseAnthropicProspectus(html);
+  assert.equal(latest.period.id,'ant-2026-Q3');
+  assert.equal(latest.rows[0].prior,1382);
+  assert.equal(latest.rows[2].current,-23291);
+  assert.equal(older.rows[0].prior,null);
+  assert.equal(latest.items[0].amount,-21936);
+  const insight = buildResearch(latest.rows);
+  assert.ok(insight.revenueGrowth > 1100);
+  assert.equal(insight.margin.toFixed(1),'-3.3');
+  assert.equal(financeMoney(insight.net.current,1000,2),'−$23.29B');
+  assert.throws(() => parseAnthropicProspectus(html.replace('Three Months Ended','Nine Months Ended')),/quarterly statements/);
+});
+
+test('ANT can be reviewed from the prospectus snapshot when SEC access fails', async t => {
+  const unavailable = async () => {throw new Error('Forbidden');};
+  const server = createApp({getAnthropic:unavailable,getEdgar:unavailable}).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(() => server.close());
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const post = (path,body) => fetch(base + path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const saved = await post('/api/watchlist',{ticker:'ANT'});
+  assert.equal(saved.status,201);
+  assert.equal((await saved.json()).periods[0].id,'ant-2026-Q3');
+  const review = await post('/api/reviews',{period:'ant-2026-Q3',source:'live',mode:'reference'});
+  assert.equal(review.status,201);
+  const state = await review.json();
+  assert.equal(state.source.origin,'archive');
+  assert.equal(state.source.items[0].amount,-21936);
 });
 
 test('watchlist keeps data after a failed refresh, supports imports and survives a restart', async t => {

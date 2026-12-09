@@ -1,6 +1,8 @@
+import {buildResearch, financeMoney} from './research.mjs';
+
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const fmt = (value, unit) => typeof value !== 'number' ? '—' : unit === '% YoY' ? value + '%' : '$' + value.toLocaleString('en-US') + 'M';
+const fmt = (value, unit) => typeof value !== 'number' ? '—' : unit === '% YoY' ? value + '%' : financeMoney(value);
 const statusCopy = {verified: 'Verified', mismatch: 'Mismatch', missing: 'Missing', unavailable: 'Unavailable'};
 let state;
 let selection;
@@ -68,7 +70,8 @@ function evidence(fact) {
   const href = fact.sourceUrl;
   const apple = state.source.period.ticker === 'AAPL';
   const sourceName = state.source.period.sourceName ?? (apple ? 'Apple consolidated financial statements' : 'Microsoft Investor Relations');
-  const sourceAction = apple ? 'Open statement PDF' : sourceName.startsWith('SEC') ? 'Open SEC filing' : 'Open original release';
+  const sourceAction = apple ? 'Open statement PDF' : sourceName.startsWith('SEC') ? 'Open SEC filing'
+    : state.source.period.ticker === 'ANT' && sourceName.includes('prospectus') ? 'Open IPO prospectus' : 'Open original release';
   $('evidence-body').innerHTML = `
     <div class="source-name">${escape(sourceName)}</div>
     <div class="source-date">${escape(state.source.tableHeader)}</div>
@@ -76,6 +79,57 @@ function evidence(fact) {
     ${fact.calculation ? '<p class="calculation">' + escape(fact.calculation) + '</p>' : ''}
     <a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${sourceAction} ↗</a>`;
   document.querySelectorAll('[data-check]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.check === fact.id)));
+}
+
+function openChart(ticker, exchange) {
+  const symbol = exchange + ':' + ticker;
+  const host = $('chart-host');
+  if (host.dataset.symbol === symbol) return;
+  host.dataset.symbol = symbol;
+  const valid = /^(NASDAQ|NYSE|AMEX):[A-Z][A-Z0-9.]{0,7}$/.test(symbol);
+  $('chart-link').href = valid ? 'https://www.tradingview.com/symbols/' + symbol.replace(':','-') + '/'
+    : 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(ticker);
+  if (!valid) {
+    const row = document.createElement('label');
+    row.className = 'chart-exchange';
+    row.append('Choose the listing exchange ');
+    const select = document.createElement('select');
+    select.add(new Option('Select exchange',''));
+    for (const value of ['NASDAQ','NYSE','AMEX']) select.add(new Option(value,value));
+    select.addEventListener('change', () => openChart(ticker,select.value));
+    row.append(select);
+    host.replaceChildren(row);
+    return;
+  }
+  const frame = document.createElement('iframe');
+  frame.title = ticker + ' share-price chart';
+  frame.sandbox = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+  const options = {symbols:[[symbol,symbol+'|1M']],chartOnly:false,width:'100%',height:'100%',locale:'en',
+    colorTheme:'light',showVolume:false,hideDateRanges:false,hideMarketStatus:false,scalePosition:'right',scaleMode:'Normal'};
+  frame.src = 'https://www.tradingview-widget.com/embed-widget/symbol-overview/?locale=en#' + encodeURIComponent(JSON.stringify(options));
+  frame.referrerPolicy = 'no-referrer';
+  host.replaceChildren(frame);
+}
+
+function renderResearch(source) {
+  const ticker = source.period.ticker ?? 'MSFT';
+  const exchange = source.period.exchange ?? (['MSFT','AAPL','NVDA','ANT'].includes(ticker) ? 'NASDAQ' : '');
+  $('chart-title').textContent = ticker + ' share price';
+  $('exchange').textContent = exchange;
+  openChart(ticker,exchange);
+  const {revenueGrowth,margin,marginChange,net} = buildResearch(source.rows);
+  const text = value => value.toFixed(1) + '%';
+  const growth = revenueGrowth == null ? 'Comparable prior-year revenue is unavailable.'
+    : 'Revenue ' + (revenueGrowth < 0 ? 'fell ' : 'grew ') + text(Math.abs(revenueGrowth)) + ' versus the same quarter a year ago.';
+  const margins = margin == null ? 'Operating margin is unavailable for this statement.'
+    : 'Operating margin was ' + text(margin) + (marginChange == null || Math.abs(marginChange) < 0.05 ? '.'
+      : ', ' + (marginChange < 0 ? 'down ' : 'up ') + Math.abs(marginChange).toFixed(1) + ' percentage points year over year.');
+  const bottom = net ? (net.current < 0 ? 'Reported net loss was ' : 'Reported net income was ') + financeMoney(Math.abs(net.current),1000,2) + '.' : '';
+  const items = (source.items ?? []).map(item => '<li>' + escape(item.title) + ' was ' + escape(financeMoney(item.amount,1000,2))
+    + '. <a href="' + escape(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">See prospectus</a></li>').join('');
+  $('market-notes').innerHTML = '<ul><li>' + escape(growth) + '</li><li>' + escape(margins) + '</li>'
+    + (bottom ? '<li>' + escape(bottom) + '</li>' : '') + items + '</ul>'
+    + '<h4>Before making a decision</h4><p>Check whether growth is turning into cash, what drove any large gains or losses, and how much future growth the current price assumes. Use the chart to see how shares traded around the report.</p>';
 }
 
 function render(next) {
@@ -89,6 +143,7 @@ function render(next) {
   $('review-title').textContent = (source.period.company ?? 'Microsoft') + ' · ' + source.period.label;
   const ticker = source.period.ticker ?? 'MSFT';
   $('ticker').textContent = ticker;
+  renderResearch(source);
   if (!Array.from($('company').options).some(option => option.value === ticker)) {
     $('company').add(new Option(source.period.company ?? ticker,ticker));
   }
@@ -100,7 +155,7 @@ function render(next) {
   $('count').textContent = verified + ' / ' + checks.length + ' draft claims verified';
   $('metrics').innerHTML = checks.filter(fact => fact.id.endsWith('-usd')).map(fact => {
     const change = checks.find(item => item.id === fact.id.replace('-usd', '-yoy'));
-    return `<div class="metric"><span>${escape(fact.label)}</span><strong>${fact.value === null ? '—' : '$' + (fact.value / 1000).toFixed(2) + 'B'}</strong><small>${change?.value == null ? 'Prior-year comparison unavailable' : escape(fmt(change.value, '% YoY')) + ' year over year'}</small></div>`;
+    return `<div class="metric"><span>${escape(fact.label)}</span><strong>${financeMoney(fact.value,1000,2)}</strong><small>${change?.value == null ? 'YoY growth unavailable' : escape(fmt(change.value, '% YoY')) + ' year over year'}</small></div>`;
   }).join('');
   $('checks').innerHTML = checks.map(fact => `
     <button class="check" data-check="${escape(fact.id)}" aria-pressed="false">

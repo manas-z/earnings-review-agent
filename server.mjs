@@ -9,8 +9,10 @@ import {applePeriods, fetchAppleRelease} from './lib/apple.mjs';
 import {createWatchlist} from './lib/watchlist.mjs';
 import {companyFactsToReleases, createEdgarLoader, normalizeTicker} from './lib/edgar.mjs';
 import {fetchNvidia} from './lib/nvidia.mjs';
+import {fetchAnthropic} from './lib/anthropic.mjs';
 
 const archived = JSON.parse(readFileSync(new URL('./data/releases.json', import.meta.url)));
+const antArchive = JSON.parse(readFileSync(new URL('./data/anthropic-prospectus.json', import.meta.url)));
 const catalog = [...periods.map(period => ({...period, ticker: 'MSFT', company: 'Microsoft'})), ...applePeriods];
 const idPattern = /^[0-9a-f-]{36}$/;
 
@@ -39,14 +41,14 @@ function watchSummary(item) {
 }
 
 export function createApp({graph = createWorkflow(), getRelease = liveRelease, watchlist = createWatchlist(),
-  getEdgar = createEdgarLoader(), getNvidia = fetchNvidia} = {}) {
+  getEdgar = createEdgarLoader(), getNvidia = fetchNvidia, getAnthropic = fetchAnthropic} = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({limit: '8kb'}));
   app.use((req, res, next) => {
     res.set({
       'X-Content-Type-Options': 'nosniff',
-      'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+      'Content-Security-Policy': "default-src 'self'; frame-src https://www.tradingview-widget.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
       'Referrer-Policy': 'no-referrer',
     });
     const importing = /^\/api\/watchlist\/[^/]+\/import$/.test(req.path) && req.is('application/octet-stream');
@@ -62,7 +64,18 @@ export function createApp({graph = createWorkflow(), getRelease = liveRelease, w
     const update = (async () => {
       try {
         const existing = watchlist.get(ticker);
-        const issuer = ticker === 'NVDA' ? await getNvidia() : await getEdgar(ticker,existing?.cik);
+        let issuer;
+        if (ticker === 'NVDA') issuer = await getNvidia();
+        else if (ticker === 'ANT') {
+          // Preserve the prospectus coverage while adding later SEC quarters when they become available.
+          const baseline = await getAnthropic().catch(() => ({...antArchive,releases:antArchive.releases.map(release => ({...release,snapshot:true}))}));
+          let recent;
+          try {recent = await getEdgar(ticker,baseline.cik);} catch { /* The prospectus is still usable. */ }
+          const prospective = new Set(baseline.releases.map(release => Date.parse(release.end)));
+          const extra = recent?.releases.filter(release => !prospective.has(Date.parse(release.end))) ?? [];
+          issuer = {...baseline,releases:[...baseline.releases,...extra].sort((a,b) => Date.parse(b.end) - Date.parse(a.end))};
+        }
+        else issuer = await getEdgar(ticker,existing?.cik);
         return watchlist.save(issuer);
       } catch (error) {
         return watchlist.fail(ticker,error.message);
@@ -122,7 +135,7 @@ export function createApp({graph = createWorkflow(), getRelease = liveRelease, w
       return res.status(502).json({error: `${error.message} Try the saved release.`});
     }
     const id = randomUUID();
-    const state = await graph.start(id, {...release, period: selection, origin: source}, mode);
+    const state = await graph.start(id, {...release, period: selection, origin: release.snapshot ? 'archive' : source}, mode);
     return res.status(201).json({id, ...state});
   });
   app.get('/api/reviews/:id', async (req, res) => {
