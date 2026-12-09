@@ -13,6 +13,7 @@
     <a href="/" class="brand"><span class="logo" aria-hidden="true">≋</span><span>Earnings Desk</span></a>
     <p class="nav-title">WORKSPACE</p>
     <a href="#workspace" class="nav-link" aria-current="page"><span aria-hidden="true">▤</span> Review desk</a>
+    <a href="#watchlist" class="nav-link"><span aria-hidden="true">☆</span> Watchlist</a>
     <a href="#evidence" class="nav-link"><span aria-hidden="true">↗</span> Source evidence</a>
     <a href="#activity" class="nav-link"><span aria-hidden="true">◷</span> Review history</a>
     <div class="desk-note"><span class="signal"></span> Local workspace</div>
@@ -24,10 +25,20 @@
         <div><h1>Earnings review</h1><p>Check quarterly figures against the original statement and approve a sourced brief.</p></div>
         <button id="example" class="secondary">Load review example <span aria-hidden="true">↗</span></button>
       </div>
+      <section class="watchlist panel" id="watchlist" aria-labelledby="watchlist-title">
+        <div class="watchlist-head">
+          <div><h2 id="watchlist-title">Company watchlist</h2><p>Track reported quarters for the U.S. stocks you follow.</p></div>
+          <form id="watch-form" class="watch-form">
+            <label for="watch-ticker">Stock ticker</label><input id="watch-ticker" placeholder="e.g. NVDA" maxlength="8" required>
+            <button class="secondary" type="submit">Add company</button>
+          </form>
+        </div>
+        <div id="watch-items"></div>
+      </section>
       <form id="review-form" class="toolbar">
         <label><span id="company-label">Company</span><select id="company" aria-labelledby="company-label"><option value="MSFT">Microsoft</option><option value="AAPL">Apple</option></select></label>
         <label>Fiscal quarter<select id="period" name="period" required></select></label>
-        <label>Source<select name="source"><option value="archive">Saved release</option><option value="live">Investor relations · live</option></select></label>
+        <label>Source<select id="source" name="source"><option value="archive">Saved release</option><option value="live">Fetch latest data</option></select></label>
         <label>Draft method<select name="mode"><option value="reference">Statement extraction</option><option value="ollama">Local AI · Ollama</option></select></label>
         <button type="submit" class="primary">Run review <span aria-hidden="true">→</span></button>
       </form>

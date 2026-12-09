@@ -8,9 +8,20 @@ import {createApp} from '../server.mjs';
 import {createWorkflow} from '../lib/workflow.mjs';
 import {verify, factsFrom, asClaim} from '../lib/facts.mjs';
 import {parseRelease, fetchRelease} from '../lib/sources.mjs';
+import {companyFactsToReleases, createEdgarLoader} from '../lib/edgar.mjs';
+import {createWatchlist} from '../lib/watchlist.mjs';
 
 const releases = JSON.parse(await readFile(new URL('../data/releases.json', import.meta.url)));
 const sample = releases.find(release => release.period.id === '2026-Q2');
+const accession = '0000001234-26-000010';
+const recent = {start:'2026-07-01',end:'2026-09-30',form:'10-Q',accn:accession,filed:'2026-10-20'};
+const compare = {...recent,start:'2025-07-01',end:'2025-09-30'};
+const secFacts = {cik:1234,entityName:'Fixture Company',facts:{'us-gaap':{
+  Revenues:{units:{USD:[{...recent,val:20000000},{...compare,val:16000000},
+    {...recent,start:'2026-01-01',val:55000000}]}},
+  NetIncomeLoss:{units:{USD:[{...recent,val:3000000},
+    {...compare,accn:'0000001234-25-000010',filed:'2025-10-20',val:2000000}]}},
+}}};
 
 test('parses quarterly values, rejects the same release under a different quarter', () => {
   const html = `<p>Microsoft Corp. today announced the following results for the quarter ended December 31, 2025</p>
@@ -76,6 +87,51 @@ test('Apple statement values cite the financial PDF and keep reported comparison
   const state = await graph.decide('apple-release', 'approve');
   assert.equal(state.final.find(fact => fact.id === 'revenue-yoy').value, 16);
   assert.match(state.final[0].sourceUrl, /^https:\/\/www\.apple\.com\/newsroom\/pdfs\/.*\.pdf#page=1$/i);
+});
+
+test('EDGAR resolves a ticker to its CIK and compares discrete quarters from the same filing', async () => {
+  const urls = [];
+  const loader = createEdgarLoader(async url => {
+    urls.push(url);
+    const data = urls.length === 1 ? {0:{ticker:'EXMP',cik_str:1234}} : secFacts;
+    return {ok:true,json:async () => data};
+  });
+  const entry = await loader('EXMP');
+  assert.match(urls[1], /CIK0000001234\.json$/);
+  const facts = factsFrom(entry.releases[0]);
+  assert.equal(facts.find(fact => fact.id === 'revenue-usd').value,20);
+  assert.equal(facts.find(fact => fact.id === 'revenue-yoy').value,25);
+  assert.equal(facts.find(fact => fact.id === 'net-income-yoy').value,null);
+  assert.ok(!facts.some(fact => fact.id.startsWith('operating-income')));
+  assert.match(facts[0].sourceUrl,/\/1234\/000000123426000010\/0000001234-26-000010-index\.html$/);
+  assert.throws(() => companyFactsToReleases('EXMP',secFacts,777),/not valid SEC/);
+});
+
+test('watchlist keeps data after a failed refresh, supports imports and survives a restart', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'earnings-watch-'));
+  const db = join(dir, 'watchlist.sqlite');
+  const watchlist = createWatchlist(db);
+  const server = createApp({watchlist,getEdgar:async () => {throw new Error('SEC EDGAR returned HTTP 403.');}}).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(() => server.close());
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const post = (url,body,type='application/json') => fetch(base + url,{method:'POST',headers:{'content-type':type},body:JSON.stringify(body)});
+  const route = '/api/watchlist';
+  assert.equal((await post(route,{ticker:'../../foo'})).status,400);
+  const added = await post(route,{ticker:'exmp'});
+  assert.equal(added.status,201);
+  assert.match((await added.json()).error,/403/);
+  const imported = await post(route+'/EXMP/import',secFacts,'application/octet-stream');
+  assert.equal(imported.status,200);
+  assert.equal((await imported.json()).latest,'2026-09-30');
+  const refreshed = await post(route+'/EXMP/refresh',{});
+  assert.match((await refreshed.json()).error,/403/);
+  assert.equal(createWatchlist(db).get('EXMP').releases[0].rows[0].current,20);
+  const review = await post('/api/reviews',{period:'exmp-2026-09-30',source:'archive',mode:'reference'});
+  assert.equal(review.status,201);
+  assert.equal((await review.json()).source.period.sourceName,'SEC EDGAR Company Facts');
+  assert.equal((await fetch(base + route + '/EXMP',{method:'DELETE'})).status,200);
+  assert.equal(createWatchlist(db).get('EXMP'),undefined);
 });
 
 test('normal HTTP flow respects approval, rejects unknown input and exports corrected evidence', async t => {

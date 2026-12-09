@@ -6,6 +6,9 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createWorkflow} from './lib/workflow.mjs';
 import {fetchRelease, periods} from './lib/sources.mjs';
 import {applePeriods, fetchAppleRelease} from './lib/apple.mjs';
+import {createWatchlist} from './lib/watchlist.mjs';
+import {companyFactsToReleases, createEdgarLoader, normalizeTicker} from './lib/edgar.mjs';
+import {fetchNvidia} from './lib/nvidia.mjs';
 
 const archived = JSON.parse(readFileSync(new URL('./data/releases.json', import.meta.url)));
 const catalog = [...periods.map(period => ({...period, ticker: 'MSFT', company: 'Microsoft'})), ...applePeriods];
@@ -30,7 +33,13 @@ export function formatBrief(state) {
 
 const liveRelease = period => period.ticker === 'AAPL' ? fetchAppleRelease(period) : fetchRelease(period);
 
-export function createApp({graph = createWorkflow(), getRelease = liveRelease} = {}) {
+function watchSummary(item) {
+  const {releases, ...summary} = item;
+  return {...summary, latest:releases[0]?.end ?? null, periods:releases.map(release => release.period)};
+}
+
+export function createApp({graph = createWorkflow(), getRelease = liveRelease, watchlist = createWatchlist(),
+  getEdgar = createEdgarLoader(), getNvidia = fetchNvidia} = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({limit: '8kb'}));
@@ -40,23 +49,74 @@ export function createApp({graph = createWorkflow(), getRelease = liveRelease} =
       'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
       'Referrer-Policy': 'no-referrer',
     });
-    if (req.method === 'POST' && !req.is('application/json')) return res.status(415).json({error: 'Expected JSON.'});
+    const importing = /^\/api\/watchlist\/[^/]+\/import$/.test(req.path) && req.is('application/octet-stream');
+    if (req.method === 'POST' && !req.is('application/json') && !importing) return res.status(415).json({error: 'Unexpected request format.'});
     return next();
   });
   app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 
   const busy = new Set();
-  app.get('/api/periods', (_req, res) => res.json(catalog));
+  const updateInFlight = new Map();
+  async function updateTicker(ticker) {
+    if (updateInFlight.has(ticker)) return updateInFlight.get(ticker);
+    const update = (async () => {
+      try {
+        const existing = watchlist.get(ticker);
+        const issuer = ticker === 'NVDA' ? await getNvidia() : await getEdgar(ticker,existing?.cik);
+        return watchlist.save(issuer);
+      } catch (error) {
+        return watchlist.fail(ticker,error.message);
+      }
+    })().finally(() => updateInFlight.delete(ticker));
+    updateInFlight.set(ticker,update);
+    return update;
+  }
+
+  app.get('/api/watchlist', (_req,res) => res.json(watchlist.list().map(watchSummary)));
+  app.post('/api/watchlist', async (req,res) => {
+    let ticker;
+    try {ticker = normalizeTicker(req.body?.ticker);} catch (error) {return res.status(400).json({error:error.message});}
+    if (catalog.some(period => period.ticker === ticker)) return res.status(409).json({error:'This company is already available in the company picker.'});
+    return res.status(201).json(watchSummary(await updateTicker(ticker)));
+  });
+  app.post('/api/watchlist/:ticker/refresh', async (req,res) => {
+    const entry = watchlist.get(req.params.ticker);
+    if (!entry) return res.status(404).json({error:'Company is not on the watchlist.'});
+    return res.json(watchSummary(await updateTicker(entry.ticker)));
+  });
+  app.post('/api/watchlist/:ticker/import', express.raw({type:'application/octet-stream',limit:'16mb'}), (req,res) => {
+    const entry = watchlist.get(req.params.ticker);
+    if (!entry) return res.status(404).json({error:'Add this ticker to the watchlist first.'});
+    if (updateInFlight.has(entry.ticker)) return res.status(409).json({error:'Wait for the current refresh to finish.'});
+    try {
+      const payload = JSON.parse(req.body.toString('utf8'));
+      return res.json(watchSummary(watchlist.save(companyFactsToReleases(entry.ticker,payload,entry.cik))));
+    } catch (error) {
+      return res.status(400).json({error:'Could not import SEC Company Facts. ' + error.message});
+    }
+  });
+  app.delete('/api/watchlist/:ticker', (req,res) => {
+    if (updateInFlight.has(req.params.ticker)) return res.status(409).json({error:'Wait for the current refresh to finish.'});
+    return res.json({removed:watchlist.remove(req.params.ticker)});
+  });
+  app.get('/api/periods', (_req, res) => res.json([...catalog, ...watchlist.list().flatMap(item => item.releases.map(release => release.period))]));
   app.post('/api/reviews', async (req, res) => {
     const {period, mode, source} = req.body ?? {};
-    const selection = catalog.find(p => p.id === period);
+    const watched = watchlist.list().flatMap(item => item.releases).find(release => release.period.id === period);
+    const selection = catalog.find(p => p.id === period) ?? watched?.period;
     if (!selection || !['reference', 'ollama', 'example'].includes(mode) || !['live', 'archive'].includes(source)
       || (mode === 'example' && (period !== '2026-Q2' || source !== 'archive'))) {
       return res.status(400).json({error: 'Choose a supported quarter, source and draft mode.'});
     }
     let release;
     try {
-      release = source === 'live' ? await getRelease(selection) : archived.find(item => item.period.id === period);
+      if (watched) {
+        const item = source === 'live' ? await updateTicker(selection.ticker) : watchlist.get(selection.ticker);
+        if (source === 'live' && item.error) throw new Error(item.error);
+        release = item.releases.find(candidate => candidate.period.id === period);
+      } else {
+        release = source === 'live' ? await getRelease(selection) : archived.find(item => item.period.id === period);
+      }
       if (!release) throw new Error('The selected release is unavailable.');
     } catch (error) {
       return res.status(502).json({error: `${error.message} Try the saved release.`});
@@ -88,7 +148,7 @@ export function createApp({graph = createWorkflow(), getRelease = liveRelease} =
     if (!state) return res.status(404).json({error: 'Review not found.'});
     if (!state.final) return res.status(409).json({error: 'Approve this brief to export it.'});
     const {id, ticker} = state.source.period;
-    const filename = ticker === 'AAPL' ? 'apple-' + id.slice(5) : 'microsoft-' + id;
+    const filename = state.source.period.watched ? id : ticker === 'AAPL' ? 'apple-' + id.slice(5) : 'microsoft-' + id;
     return res.attachment(filename.toLowerCase() + '.md').type('text/markdown').send(formatBrief(state));
   });
   app.use(express.static(fileURLToPath(new URL('./public', import.meta.url))));
@@ -104,7 +164,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const port = Number(process.env.PORT || 4175);
   const dir = resolve(process.env.EARNINGS_DATA_DIR || '.local');
   mkdirSync(dir, {recursive: true});
-  const server = createApp({graph: createWorkflow(resolve(dir, 'reviews.sqlite'))}).listen(port, '127.0.0.1');
+  const server = createApp({graph: createWorkflow(resolve(dir, 'reviews.sqlite')),watchlist:createWatchlist(resolve(dir,'watchlist.sqlite'))})
+    .listen(port, '127.0.0.1');
   server.on('listening', () => console.log(`Earnings Desk at http://127.0.0.1:${port}`));
   server.on('error', error => { console.error(error.message); process.exitCode = 1; });
 }
